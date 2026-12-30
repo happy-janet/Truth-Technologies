@@ -2867,7 +2867,19 @@
               ><b>Businesses · Startups · Organisations · Individuals</b>
             </div>
           </div>
-          <form class="contact-form" id="contactForm">
+          <form
+            class="contact-form"
+            id="contactForm"
+            action="https://formsubmit.co/happyjanet256@gmail.com"
+            method="POST"
+          >
+            <input
+              type="hidden"
+              name="_subject"
+              value="New Truth Technologies website enquiry"
+            />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
             <div class="field">
               <label for="name">Your name</label
               ><input id="name" name="name" placeholder="e.g. Alex" required />
@@ -2902,8 +2914,7 @@
               ></textarea>
             </div>
             <p class="form-note">
-              Submit to open a prepared email addressed to
-              happyjanet256@gmail.com.
+              Messages are delivered directly to happyjanet256@gmail.com.
             </p>
             <button class="btn dark" type="submit">
               Send message <span class="arrow">↗</span>
@@ -2947,8 +2958,6 @@
       </div>
     </footer>
     <script>
-      // Add your real business email or WhatsApp number when ready.
-      const BUSINESS_EMAIL = "happyjanet256@gmail.com";
       const menuBtn = document.getElementById("menuBtn"),
         navLinks = document.getElementById("navLinks");
       menuBtn.addEventListener("click", () => {
@@ -2981,31 +2990,6 @@
       revealItems.forEach((item) => revealObserver.observe(item));
 
       document.getElementById("year").textContent = new Date().getFullYear();
-      document.getElementById("contactForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        if (!BUSINESS_EMAIL) {
-          alert(
-            "Your message is ready, but the company email has not been configured yet. Add the official email in the BUSINESS_EMAIL setting in this file before publishing.",
-          );
-          return;
-        }
-        const f = new FormData(e.currentTarget);
-        const subject = encodeURIComponent(
-          "Website enquiry — " + f.get("service"),
-        );
-        const body = encodeURIComponent(
-          "Name: " +
-            f.get("name") +
-            "\nEmail: " +
-            f.get("email") +
-            "\nService: " +
-            f.get("service") +
-            "\n\nMessage:\n" +
-            f.get("message"),
-        );
-        window.location.href =
-          "mailto:" + BUSINESS_EMAIL + "?subject=" + subject + "&body=" + body;
-      });
     </script>
   </body>
 </html>
